@@ -1,69 +1,112 @@
-export interface Project {
+import type { ShapeName } from "@/lib/shapes";
+
+interface ProjectBase {
+  id: string;
   title: string;
   description: string;
-  technologies: string[];
-  imageUrl: string;
-  liveUrl?: string;
-  githubUrl?: string;
-  gradient: string;
+  stack?: string[];
+  link: { href: string; label: string };
 }
 
-export const projects: Project[] = [
+export interface FeaturedProject extends ProjectBase {
+  /** One sentence, shown over the 3D model */
+  pitch: string;
+  shape: ShapeName;
+  built: string[];
+  stack: string[];
+  image: { src: string; width: number; height: number; alt: string };
+}
+
+/** Each gets a 3D panel and a full section. */
+export const featured: FeaturedProject[] = [
   {
-    title: "Donation Tracker",
-    description: "A full-stack donation management platform facilitating transparent connections between donors and recipients. Features user registration, verification, donation forms, real-time monitoring, and comprehensive dashboards.",
-    technologies: ["Next.js", "Express.js", "PostgreSQL", "MinIO", "Tailwind CSS"],
-    imageUrl: "image1.png",
-    githubUrl: "https://github.com/Nicolas7020/DonationAOL",
-    gradient: "bg-gradient-to-br from-blue-400 to-purple-600"
+    id: "midhub",
+    title: "MidHub.ID",
+    pitch: "Indonesia's heavy equipment marketplace. I co-built the web app and designed its first interface.",
+    description:
+      "MidHub connects buyers and sellers of heavy equipment across construction and industry. As one of three frontend engineers, I designed the initial UI/UX, built the component library, and helped ship more than 15 feature modules.",
+    built: [
+      "Authentication",
+      "Equipment listings",
+      "Search and filtering",
+      "Real-time chat",
+      "Midtrans payments",
+      "English and Indonesian",
+    ],
+    stack: ["Next.js", "React 19", "TypeScript", "Tailwind CSS", "Socket.IO", "Midtrans"],
+    shape: "excavator",
+    image: {
+      src: "/work/midhub.jpg",
+      width: 2400,
+      height: 1321,
+      alt: "MidHub.ID homepage with category search, location picker, and a heavy equipment banner",
+    },
+    link: { href: "https://midhub.id", label: "Visit midhub.id" },
   },
   {
-    title: "Christian Wijaya Fashion",
-    description: "Complete e-commerce website for fashion brand including prototyping in Figma and implementation with vanilla web technologies. Features responsive design, interactive cart, and smooth user experience.",
-    technologies: ["HTML5", "CSS3", "JavaScript", "Figma"],
-    imageUrl: "image2.png",
-    githubUrl: "https://github.com/Nicolas7020/HCI",
-    gradient: "bg-gradient-to-br from-pink-400 to-purple-600"
+    id: "arkato",
+    title: "Uniteda Arkato",
+    pitch: "Company site and admin panel for a heavy equipment rental firm founded in 1991.",
+    description:
+      "Uniteda Arkato rents and manages heavy equipment fleets across Indonesia. I moved the company site from CodeIgniter 3 to Next.js and built the admin panel its team uses to update the content.",
+    built: [
+      "Company and service pages",
+      "Articles",
+      "Content admin panel",
+      "English and Indonesian",
+      "Search engine setup",
+    ],
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "next-intl"],
+    shape: "truck",
+    image: {
+      src: "/work/arkato.jpg",
+      width: 2000,
+      height: 1115,
+      alt: "Uniteda Arkato homepage with a headline over a photo of two bulldozers clearing land",
+    },
+    link: { href: "https://arkato.com", label: "Visit arkato.com" },
   },
   {
-    title: "Fake News Detection",
-    description: "Machine learning system for detecting fake news using Logistic Regression with NLP techniques. Deployed as an interactive web application with real-time prediction and confidence scoring.",
-    technologies: ["Python", "Scikit-learn", "Streamlit", "Pandas", "NumPy"],
-    imageUrl: "image3.png",
-    githubUrl: "https://github.com/Nicolas7020/MachineLearning",
-    gradient: "bg-gradient-to-br from-red-400 to-orange-600"
+    id: "siaptpb",
+    title: "SiapTPB",
+    pitch: "Learning platform that gets first-year ITB students through math, physics, and chemistry.",
+    description:
+      "SiapTPB is a subscription platform for ITB's shared first year, with lessons by chapter and worked solutions to past exams. As CTO and co-founder, I built the web frontend, run its deployment pipeline, and lead the Flutter app. It has 150+ registered users.",
+    built: [
+      "Course catalog",
+      "Video lessons",
+      "Student dashboard",
+      "Discussion forum",
+      "Mentor profiles",
+      "Midtrans subscriptions",
+      "CI and Docker deployment",
+    ],
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Flutter", "Docker", "GitHub Actions"],
+    shape: "book",
+    image: {
+      src: "/work/siaptpb.jpg",
+      width: 2000,
+      height: 1250,
+      alt: "SiapTPB homepage with a student holding a textbook and laptop on a blue background",
+    },
+    link: { href: "https://siaptpb.com", label: "Visit siaptpb.com" },
   },
+];
+
+export const otherProjects: ProjectBase[] = [
   {
-    title: "ATM System",
-    description: "Object-oriented ATM simulation implementing State Pattern and Singleton Pattern. Features comprehensive state management, UML documentation, and robust design pattern implementation.",
-    technologies: ["Java", "UML", "Design Patterns", "OOP"],
-    imageUrl: "image4.png",
-    githubUrl: "https://github.com/Nicolas7020/FrameworkLayerArchitectureAOL",
-    gradient: "bg-gradient-to-br from-green-400 to-blue-600"
-  },
-  {
-    title: "AI Classroom Monitor",
-    description: "CNN-based student activity monitoring system with face recognition. Detects and classifies student activities (listening, writing, drinking, distracted) with automated Excel reporting.",
-    technologies: ["Python", "CNN", "OpenCV", "Face Recognition", "Excel"],
-    imageUrl: "image5.png",
-    githubUrl: "https://github.com/Nicolas7020/IntelligentClassroomSystem",
-    gradient: "bg-gradient-to-br from-cyan-400 to-blue-600"
-  },
-  {
-    title: "Stock Price Prediction",
-    description: "LSTM deep learning model for stock price prediction with web application interface. Features hyperparameter tuning, model optimization, and interactive visualization of predictions.",
-    technologies: ["Python", "LSTM", "Flask", "HTML/CSS", "JavaScript"],
-    imageUrl: "image6.png",
-    githubUrl: "https://github.com/Nicolas7020/StockPredict",
-    gradient: "bg-gradient-to-br from-yellow-400 to-orange-600"
-  },
-  {
+    id: "burncup",
     title: "Burncup",
-    description: "Competition management platform for Binus Bekasi annual event. Handles competition registration, payment processing, and team management with full frontend implementation.",
-    technologies: ["Frontend Stack", "Payment Integration", "Team Management"],
-    imageUrl: "image7.png",
-    liveUrl: "https://burncup.com",
-    githubUrl: "#",
-    gradient: "bg-gradient-to-br from-purple-400 to-pink-600"
-  }
+    description:
+      "Competition platform for BINUS Bekasi's annual five-day festival. I built the frontend for registration, payments, and team management.",
+    link: { href: "https://burncup.com", label: "Visit burncup.com" },
+  },
+  {
+    id: "ai-classroom",
+    title: "AI Classroom Monitor",
+    description:
+      "Recognizes each student's face, classifies what they are doing, and writes the results to an Excel report.",
+    stack: ["Python", "CNN", "OpenCV"],
+    link: { href: "https://github.com/Nicolas7020/IntelligentClassroomSystem", label: "View code on GitHub" },
+  },
 ];

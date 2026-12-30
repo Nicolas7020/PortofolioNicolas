@@ -1,57 +1,36 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Host_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const hostGrotesk = Host_Grotesk({
+  variable: "--font-host",
   subsets: ["latin"],
+  weight: "variable",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const title = "Nicolas Maulana | Software Engineer";
+const description =
+  "Nicolas Maulana is a software engineer at MidHub and CTO of SiapTPB, building web and mobile products with Next.js and Flutter.";
 
 export const metadata: Metadata = {
-  title: "Nicolas Portfolio | Full Stack Developer",
-  description: "Professional portfolio of Nicolas, a passionate Full Stack Developer specializing in React, Next.js, and modern web technologies. Explore my projects, experience, and skills.",
-  keywords: ["Nicolas", "Portfolio", "Full Stack Developer", "React", "Next.js", "TypeScript", "Web Development"],
-  authors: [{ name: "Nicolas" }],
-  creator: "Nicolas",
-  openGraph: {
-    title: "Nicolas Portfolio | Full Stack Developer",
-    description: "Professional portfolio showcasing expertise in modern web development technologies",
-    type: "website",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Nicolas Portfolio | Full Stack Developer",
-    description: "Professional portfolio showcasing expertise in modern web development technologies",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  metadataBase: new URL("https://www.nicolasmaulanass.com"),
+  title,
+  description,
+  authors: [{ name: "Nicolas Maulana SS" }],
+  creator: "Nicolas Maulana SS",
+  alternates: { canonical: "/" },
+  openGraph: { title, description, url: "/", type: "website", locale: "en_US", images: ["/og.png"] },
+  twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
 };
 
-export const viewport = {
-  width: "device-width",
-  initialScale: 1.0,
+export const viewport: Viewport = {
+  themeColor: "#000000",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+      <body className={hostGrotesk.variable}>{children}</body>
     </html>
   );
 }
